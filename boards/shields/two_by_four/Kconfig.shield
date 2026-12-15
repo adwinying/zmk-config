@@ -3,3 +3,6 @@ config SHIELD_TWO_BY_FOUR_LEFT
 
 config SHIELD_TWO_BY_FOUR_RIGHT
 	def_bool $(shields_list_contains,two_by_four_right)
+
+config SHIELD_TWO_BY_FOUR_CLICKER
+	def_bool $(shields_list_contains,two_by_four_clicker)

@@ -1,0 +1,47 @@
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/outputs.h>
+
+// Held vertically, rotated clockwise from the ARTSEY right orientation.
+// Bindings follow wiring order; physical position is noted on each line.
+//
+//   Base                   Fn (hold)
+//   [ ←   4 ][ →     0 ]   [ BT 1   ][ BT 2     ]
+//   [ ↑   5 ][ ↓     1 ]   [ BT 3   ][ BT clear ]
+//   [ O   6 ][ Start 2 ]   [ USB/BT ][ Reset    ]
+//   [ Fn  7 ][ End   3 ]   [ (held) ][ Flash    ]
+//
+// Keys work in both Slidev and Google Slides (⌘↩ toggles fullscreen / Present).
+
+/ {
+	keymap {
+		compatible = "zmk,keymap";
+
+		base {
+			bindings = <
+				&kp RIGHT       // top right
+				&kp DOWN
+				&kp LG(ENTER)
+				&kp ESC         // bottom right
+				&kp LEFT        // top left
+				&kp UP
+				&kp O           // Slidev overview
+				&mo 1           // bottom left
+			>;
+		};
+
+		device {
+			bindings = <
+				&bt BT_SEL 1
+				&bt BT_CLR
+				&reset
+				&bootloader
+				&bt BT_SEL 0
+				&bt BT_SEL 2
+				&out OUT_TOG
+				&trans
+			>;
+		};
+	};
+};
